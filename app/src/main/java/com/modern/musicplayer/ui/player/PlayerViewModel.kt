@@ -1,4 +1,4 @@
-package com.example.musicplayer.ui.player
+package com.modern.musicplayer.ui.player
 
 import android.content.ComponentName
 import android.content.Context
@@ -10,9 +10,9 @@ import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
-import com.example.musicplayer.data.model.Song
-import com.example.musicplayer.playback.PlaybackStateManager
-import com.example.musicplayer.service.MusicPlayerService
+import com.modern.musicplayer.data.model.Song
+import com.modern.musicplayer.playback.PlaybackStateManager
+import com.modern.musicplayer.service.MusicPlayerService
 import com.google.common.util.concurrent.ListenableFuture
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext

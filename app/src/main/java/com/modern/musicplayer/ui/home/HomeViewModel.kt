@@ -1,9 +1,9 @@
-package com.example.musicplayer.ui.home
+package com.modern.musicplayer.ui.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.musicplayer.data.model.Song
-import com.example.musicplayer.data.repository.SongRepository
+import com.modern.musicplayer.data.model.Song
+import com.modern.musicplayer.data.repository.SongRepository
 import com.google.firebase.auth.FirebaseAuth
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow

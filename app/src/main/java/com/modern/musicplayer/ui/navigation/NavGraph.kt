@@ -1,4 +1,4 @@
-package com.example.musicplayer.ui.navigation
+package com.modern.musicplayer.ui.navigation
 
 import androidx.compose.animation.*
 import androidx.compose.animation.core.tween
@@ -14,17 +14,17 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.*
-import com.example.musicplayer.ui.auth.AuthScreen
-import com.example.musicplayer.ui.auth.AuthState
-import com.example.musicplayer.ui.auth.AuthViewModel
-import com.example.musicplayer.ui.components.MiniPlayerBar
-import com.example.musicplayer.ui.home.HomeScreen
-import com.example.musicplayer.ui.library.LibraryScreen
-import com.example.musicplayer.ui.player.NowPlayingScreen
-import com.example.musicplayer.ui.player.PlayerViewModel
-import com.example.musicplayer.ui.search.SearchScreen
-import com.example.musicplayer.ui.theme.Background
-import com.example.musicplayer.ui.theme.SurfaceElevated
+import com.modern.musicplayer.ui.auth.AuthScreen
+import com.modern.musicplayer.ui.auth.AuthState
+import com.modern.musicplayer.ui.auth.AuthViewModel
+import com.modern.musicplayer.ui.components.MiniPlayerBar
+import com.modern.musicplayer.ui.home.HomeScreen
+import com.modern.musicplayer.ui.library.LibraryScreen
+import com.modern.musicplayer.ui.player.NowPlayingScreen
+import com.modern.musicplayer.ui.player.PlayerViewModel
+import com.modern.musicplayer.ui.search.SearchScreen
+import com.modern.musicplayer.ui.theme.Background
+import com.modern.musicplayer.ui.theme.SurfaceElevated
 
 sealed class Screen(val route: String, val label: String, val icon: ImageVector) {
     object Home : Screen("home", "Home", Icons.Rounded.Home)
@@ -106,11 +106,11 @@ private fun MainScaffold(playerViewModel: PlayerViewModel) {
                                     }
                                 },
                                 colors = NavigationBarItemDefaults.colors(
-                                    selectedIconColor = com.example.musicplayer.ui.theme.Accent,
-                                    selectedTextColor = com.example.musicplayer.ui.theme.Accent,
-                                    unselectedIconColor = com.example.musicplayer.ui.theme.OnBackgroundTertiary,
-                                    unselectedTextColor = com.example.musicplayer.ui.theme.OnBackgroundTertiary,
-                                    indicatorColor = com.example.musicplayer.ui.theme.AccentGlow
+                                    selectedIconColor = com.modern.musicplayer.ui.theme.Accent,
+                                    selectedTextColor = com.modern.musicplayer.ui.theme.Accent,
+                                    unselectedIconColor = com.modern.musicplayer.ui.theme.OnBackgroundTertiary,
+                                    unselectedTextColor = com.modern.musicplayer.ui.theme.OnBackgroundTertiary,
+                                    indicatorColor = com.modern.musicplayer.ui.theme.AccentGlow
                                 )
                             )
                         }

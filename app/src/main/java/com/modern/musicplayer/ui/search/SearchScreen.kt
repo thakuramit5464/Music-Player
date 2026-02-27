@@ -1,4 +1,4 @@
-package com.example.musicplayer.ui.search
+package com.modern.musicplayer.ui.search
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -16,10 +16,10 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.musicplayer.data.model.Song
-import com.example.musicplayer.ui.components.SongListItem
-import com.example.musicplayer.ui.player.PlayerViewModel
-import com.example.musicplayer.ui.theme.*
+import com.modern.musicplayer.data.model.Song
+import com.modern.musicplayer.ui.components.SongListItem
+import com.modern.musicplayer.ui.player.PlayerViewModel
+import com.modern.musicplayer.ui.theme.*
 
 @Composable
 fun SearchScreen(

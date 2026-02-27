@@ -1,6 +1,5 @@
-package com.example.musicplayer.ui.home
+package com.modern.musicplayer.ui.home
 
-import androidx.compose.animation.*
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
@@ -19,11 +18,11 @@ import androidx.compose.ui.unit.*
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
-import com.example.musicplayer.data.model.Song
-import com.example.musicplayer.ui.components.ShimmerBox
-import com.example.musicplayer.ui.components.SongListItem
-import com.example.musicplayer.ui.theme.*
-import com.example.musicplayer.ui.player.PlayerViewModel
+import com.modern.musicplayer.data.model.Song
+import com.modern.musicplayer.ui.components.ShimmerBox
+import com.modern.musicplayer.ui.components.SongListItem
+import com.modern.musicplayer.ui.theme.*
+import com.modern.musicplayer.ui.player.PlayerViewModel
 
 @Composable
 fun HomeScreen(

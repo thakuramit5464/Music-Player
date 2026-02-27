@@ -1,4 +1,4 @@
-package com.example.musicplayer.data.local
+package com.modern.musicplayer.data.local
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey

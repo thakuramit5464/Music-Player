@@ -1,10 +1,10 @@
-package com.example.musicplayer.data.repository
+package com.modern.musicplayer.data.repository
 
 import android.content.Context
-import com.example.musicplayer.data.local.AppDatabase
-import com.example.musicplayer.data.local.SongEntity
-import com.example.musicplayer.data.model.Song
-import com.example.musicplayer.data.remote.FirestoreRepository
+import com.modern.musicplayer.data.local.AppDatabase
+import com.modern.musicplayer.data.local.SongEntity
+import com.modern.musicplayer.data.model.Song
+import com.modern.musicplayer.data.remote.FirestoreRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map

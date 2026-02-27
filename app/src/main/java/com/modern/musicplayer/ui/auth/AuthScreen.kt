@@ -1,7 +1,6 @@
-package com.example.musicplayer.ui.auth
+package com.modern.musicplayer.ui.auth
 
 import android.app.Activity
-import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -23,8 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.musicplayer.ui.theme.*
-import kotlinx.coroutines.delay
+import com.modern.musicplayer.ui.theme.*
 
 @Composable
 fun AuthScreen(

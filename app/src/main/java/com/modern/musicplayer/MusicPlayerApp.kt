@@ -1,4 +1,4 @@
-package com.example.musicplayer
+package com.modern.musicplayer
 
 import android.app.Application
 import dagger.hilt.android.HiltAndroidApp

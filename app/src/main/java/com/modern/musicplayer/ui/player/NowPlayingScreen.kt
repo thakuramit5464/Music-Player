@@ -1,4 +1,4 @@
-package com.example.musicplayer.ui.player
+package com.modern.musicplayer.ui.player
 
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
@@ -32,8 +32,8 @@ import coil.compose.AsyncImage
 import coil.imageLoader
 import coil.request.ImageRequest
 import coil.request.SuccessResult
-import com.example.musicplayer.ui.components.WaveformVisualizer
-import com.example.musicplayer.ui.theme.*
+import com.modern.musicplayer.ui.components.WaveformVisualizer
+import com.modern.musicplayer.ui.theme.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext

@@ -1,9 +1,9 @@
-package com.example.musicplayer.data.remote
+package com.modern.musicplayer.data.remote
 
-import com.example.musicplayer.data.model.Playlist
-import com.example.musicplayer.data.model.RecentlyPlayed
-import com.example.musicplayer.data.model.Song
-import com.example.musicplayer.data.model.User
+import com.modern.musicplayer.data.model.Playlist
+import com.modern.musicplayer.data.model.RecentlyPlayed
+import com.modern.musicplayer.data.model.Song
+import com.modern.musicplayer.data.model.User
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query

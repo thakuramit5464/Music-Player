@@ -1,4 +1,4 @@
-package com.example.musicplayer.ui.permissions
+package com.modern.musicplayer.ui.permissions
 
 import android.Manifest
 import android.os.Build
@@ -12,10 +12,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.example.musicplayer.ui.theme.Accent
-import com.example.musicplayer.ui.theme.OnBackground
-import com.example.musicplayer.ui.theme.OnBackgroundSecondary
-import com.example.musicplayer.ui.theme.Surface
+import com.modern.musicplayer.ui.theme.Accent
+import com.modern.musicplayer.ui.theme.OnBackground
+import com.modern.musicplayer.ui.theme.OnBackgroundSecondary
+import com.modern.musicplayer.ui.theme.Surface
 import com.google.accompanist.permissions.*
 
 /**

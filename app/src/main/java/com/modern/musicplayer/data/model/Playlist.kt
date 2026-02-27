@@ -1,4 +1,4 @@
-package com.example.musicplayer.data.model
+package com.modern.musicplayer.data.model
 
 import com.google.firebase.firestore.DocumentId
 import com.google.firebase.firestore.ServerTimestamp

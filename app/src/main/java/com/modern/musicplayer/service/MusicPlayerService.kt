@@ -1,17 +1,14 @@
-package com.example.musicplayer.service
+package com.modern.musicplayer.service
 
 import android.app.PendingIntent
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
-import androidx.media3.common.AudioAttributes
-import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.session.*
-import com.example.musicplayer.MainActivity
-import com.google.common.collect.ImmutableList
+import com.modern.musicplayer.MainActivity
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
 import dagger.hilt.android.AndroidEntryPoint

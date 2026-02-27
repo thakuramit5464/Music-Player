@@ -1,4 +1,4 @@
-package com.example.musicplayer.di
+package com.modern.musicplayer.di
 
 import android.content.Context
 import androidx.media3.common.AudioAttributes
@@ -13,7 +13,7 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.room.Room
-import com.example.musicplayer.data.local.AppDatabase
+import com.modern.musicplayer.data.local.AppDatabase
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.storage.FirebaseStorage

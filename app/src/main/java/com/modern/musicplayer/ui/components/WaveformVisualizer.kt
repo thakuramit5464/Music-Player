@@ -1,4 +1,4 @@
-package com.example.musicplayer.ui.components
+package com.modern.musicplayer.ui.components
 
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.Canvas
@@ -12,7 +12,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.example.musicplayer.ui.theme.Accent
+import com.modern.musicplayer.ui.theme.Accent
 import kotlin.math.sin
 
 /**

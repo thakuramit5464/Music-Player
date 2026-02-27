@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.musicplayer"
+    namespace = "com.modern.musicplayer"
     compileSdk = 34
 
     defaultConfig {

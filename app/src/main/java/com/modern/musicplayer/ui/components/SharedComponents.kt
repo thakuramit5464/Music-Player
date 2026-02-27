@@ -1,4 +1,4 @@
-package com.example.musicplayer.ui.components
+package com.modern.musicplayer.ui.components
 
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
@@ -19,8 +19,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
-import com.example.musicplayer.data.model.Song
-import com.example.musicplayer.ui.theme.*
+import com.modern.musicplayer.data.model.Song
+import com.modern.musicplayer.ui.theme.*
 
 @Composable
 fun SongListItem(

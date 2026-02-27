@@ -1,4 +1,4 @@
-package com.example.musicplayer.data.remote
+package com.modern.musicplayer.data.remote
 
 import com.google.firebase.storage.FirebaseStorage
 import kotlinx.coroutines.tasks.await

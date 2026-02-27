@@ -8,8 +8,8 @@
 -keepattributes SourceFile,LineNumberTable   # keep line numbers for crash reports
 
 # ── App data models (used by Firestore deserialization) ──────────────────────
--keep class com.example.musicplayer.data.model.** { *; }
--keep class com.example.musicplayer.playback.** { *; }
+-keep class com.modern.musicplayer.data.model.** { *; }
+-keep class com.modern.musicplayer.playback.** { *; }
 
 # ── Firebase / Google services ────────────────────────────────────────────────
 -keep class com.google.firebase.** { *; }

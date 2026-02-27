@@ -1,4 +1,4 @@
-package com.example.musicplayer.ui.library
+package com.modern.musicplayer.ui.library
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -22,11 +22,11 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
-import com.example.musicplayer.data.model.Playlist
-import com.example.musicplayer.data.model.Song
-import com.example.musicplayer.ui.components.SongListItem
-import com.example.musicplayer.ui.player.PlayerViewModel
-import com.example.musicplayer.ui.theme.*
+import com.modern.musicplayer.data.model.Playlist
+import com.modern.musicplayer.data.model.Song
+import com.modern.musicplayer.ui.components.SongListItem
+import com.modern.musicplayer.ui.player.PlayerViewModel
+import com.modern.musicplayer.ui.theme.*
 
 @Composable
 fun LibraryScreen(

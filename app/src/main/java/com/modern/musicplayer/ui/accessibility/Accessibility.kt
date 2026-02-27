@@ -1,10 +1,7 @@
-package com.example.musicplayer.ui.accessibility
+package com.modern.musicplayer.ui.accessibility
 
-import androidx.compose.foundation.semantics.semantics
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.*
-import androidx.compose.ui.semantics.SemanticsActions
 
 /**
  * Accessibility utilities for the SoundWave music player.
