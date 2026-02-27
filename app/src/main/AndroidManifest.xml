@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ── Network ───────────────────────────────────────────────────────── -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- ── Storage: scoped reads only, no broad access ───────────────────── -->
+    <!-- Android 12 and below: READ_EXTERNAL_STORAGE limited to media -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <!-- Android 13+: granular media permission -->
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <!-- WRITE limited to Android 9 and below (scoped storage applies from 10+) -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+
+    <!-- ── Background playback ───────────────────────────────────────────── -->
+    <!-- FOREGROUND_SERVICE_MEDIA_PLAYBACK is required for Play Store (target 34+) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+
+    <!-- Wake lock: keeps CPU alive during audio buffering in background -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- Notifications: runtime permission on Android 13+ (POST_NOTIFICATIONS) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Bluetooth media controls for headsets / car audio -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"
+        android:minSdkVersion="31" />
+
+    <!-- ──────────────────────────────────────────────────────────────────── -->
+
+    <application
+        android:name=".MusicPlayerApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+
+        <!-- Adaptive icons (API 26+): launcher uses ic_launcher_adaptive -->
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+
+        android:label="@string/app_name"
+        android:localeConfig="@xml/locales_config"
+        android:supportsRtl="true"
+
+        <!-- Material You: enable per-app language settings (Android 13+) -->
+        android:theme="@style/Theme.MusicPlayer"
+        android:networkSecurityConfig="@xml/network_security_config"
+
+        <!-- Play Store: declare hardware features we DON'T require -->
+        tools:ignore="UnusedAttribute">
+
+        <!-- Hardware not required (app works on phones without these) -->
+        <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+        <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+        <!-- ── MainActivity ──────────────────────────────────────────────── -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|fontScale|uiMode"
+            android:theme="@style/Theme.MusicPlayer.Splash"
+            android:windowSoftInputMode="adjustResize"
+            android:screenOrientation="portrait">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- Deep links: soundwave://open -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="soundwave" />
+            </intent-filter>
+        </activity>
+
+        <!-- ── MusicPlayerService ────────────────────────────────────────── -->
+        <!--
+            foregroundServiceType="mediaPlayback" is REQUIRED by Play Store for
+            apps targeting API 34+. Without it the service is rejected.
+        -->
+        <service
+            android:name=".service.MusicPlayerService"
+            android:foregroundServiceType="mediaPlayback"
+            android:exported="true"
+            android:stopWithTask="false">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaSessionService" />
+            </intent-filter>
+        </service>
+
+        <!-- Firebase Auth (Google Play Services version metadata) -->
+        <meta-data
+            android:name="com.google.android.gms.version"
+            android:value="@integer/google_play_services_version" />
+
+    </application>
+
+</manifest>

@@ -1,0 +1,59 @@
+# ── Build outputs ────────────────────────────────────────────────────────────
+build/
+.gradle/
+**/build/
+**/generated/
+
+# ── Android / Gradle local config (machine-specific, never commit) ────────────
+local.properties
+*.jks
+*.keystore
+keystore.properties
+
+# ── Firebase / Google Services (contains API keys) ───────────────────────────
+google-services.json
+google-services-debug.json
+
+# ── IntelliJ / Android Studio IDE ────────────────────────────────────────────
+.idea/
+*.iml
+*.ipr
+*.iws
+.idea/caches/
+.idea/libraries/
+.idea/modules.xml
+.idea/workspace.xml
+.idea/navEditor.xml
+.idea/assetWizardSettings.xml
+captures/
+
+# ── macOS ─────────────────────────────────────────────────────────────────────
+.DS_Store
+**/.DS_Store
+
+# ── Kotlin / Java ─────────────────────────────────────────────────────────────
+*.class
+
+# ── Proguard / R8 mapping (auto-generated) ────────────────────────────────────
+# Keep these in a secure place for deobfuscating crash reports, not in git
+mapping.txt
+seeds.txt
+usage.txt
+missing_rules.txt
+
+# ── Lint ──────────────────────────────────────────────────────────────────────
+lint/
+*.html       # lint HTML reports
+
+# ── Test reports ─────────────────────────────────────────────────────────────
+**/test-results/
+**/reports/
+
+# ── Release AABs / APKs (large binaries) ─────────────────────────────────────
+*.aab
+*.apk
+*.apks
+
+# ── Gradle wrapper (keep these — devs don't need a local Gradle install) ──────
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties

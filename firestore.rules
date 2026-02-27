@@ -1,0 +1,107 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // Helper Functions
+    // ─────────────────────────────────────────────────────────────────────────
+
+    /** True if the request carries a valid Firebase Auth token. */
+    function isAuthenticated() {
+      return request.auth != null && request.auth.uid != null;
+    }
+
+    /** True if the requesting user is the owner of the document. */
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    /** True if the incoming data has the expected field (for writes). */
+    function hasField(field) {
+      return field in request.resource.data;
+    }
+
+    /** The requesting user's UID */
+    function uid() {
+      return request.auth.uid;
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // SONGS  /songs/{songId}
+    //   • Any authenticated user can read songs
+    //   • Only server-side writes (Admin SDK) are permitted for uploads
+    //   • Users can update ONLY the playCount field atomically (via Cloud Function)
+    // ─────────────────────────────────────────────────────────────────────────
+    match /songs/{songId} {
+      allow read: if isAuthenticated();
+
+      // Writes come from Admin SDK / Cloud Functions only — deny all direct writes
+      allow create, delete: if false;
+
+      // Allow a user to increment playCount only (all other fields are locked)
+      allow update: if isAuthenticated()
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['playCount'])
+        && request.resource.data.playCount == resource.data.playCount + 1;
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // USERS  /users/{userId}
+    //   • A user can read and write ONLY their own document
+    //   • Required fields enforced on create
+    // ─────────────────────────────────────────────────────────────────────────
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+
+      allow create: if isOwner(userId)
+        && hasField('uid')
+        && hasField('email')
+        && request.resource.data.uid == userId;
+
+      allow update: if isOwner(userId)
+        // Prevent changing uid, email (immutable identity fields)
+        && !request.resource.data.diff(resource.data).affectedKeys()
+             .hasAny(['uid', 'email']);
+
+      allow delete: if isOwner(userId);
+
+      // ── recentlyPlayed sub-collection ──────────────────────────────────────
+      // users/{userId}/recentlyPlayed/{songId}
+      match /recentlyPlayed/{songId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && hasField('songId')
+          && hasField('playedAt');
+        allow delete: if isOwner(userId);
+      }
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // PLAYLISTS  /playlists/{playlistId}
+    //   • Owner has full access
+    //   • Public playlists are readable by any authenticated user
+    //   • `createdBy` must match the requesting user on create and cannot change
+    // ─────────────────────────────────────────────────────────────────────────
+    match /playlists/{playlistId} {
+      // Owner can always read; others can read only public playlists
+      allow read: if isAuthenticated()
+        && (resource.data.createdBy == uid()
+            || resource.data.isPublic == true);
+
+      allow create: if isAuthenticated()
+        && hasField('createdBy')
+        && request.resource.data.createdBy == uid()
+        && hasField('name')
+        && hasField('songIds');
+
+      allow update: if isAuthenticated()
+        && resource.data.createdBy == uid()
+        // createdBy is immutable after creation
+        && request.resource.data.createdBy == resource.data.createdBy;
+
+      allow delete: if isAuthenticated()
+        && resource.data.createdBy == uid();
+    }
+
+  }
+}
